@@ -24,11 +24,11 @@
         <div class="flex flex-wrap justify-center items-start gap-2 sm:gap-3 bg-transparent px-2 py-3 rounded-md">
           <template v-for="(label, i) in ['P1','P2','P3','P4','P5']" :key="label">
             <div class="relative" @mouseenter="onButtonEnter(i)" @mouseleave="onButtonLeave(i)">
-              <button class="px-3 py-2 sm:px-4 text-sm sm:text-base bg-white border border-slate-200 rounded-md shadow-sm hover:shadow-md font-semibold whitespace-nowrap">
+              <button class="px-3 py-2 sm:px-4 text-sm sm:text-base p-pill bg-white border border-slate-200 rounded-md shadow-sm hover:shadow-md font-semibold whitespace-nowrap">
                 {{ label }}
               </button>
 
-              <div v-if="isOpen(i)" @mouseenter="onMenuEnter(i)" @mouseleave="onMenuLeave(i)" class="absolute left-0 mt-2 w-48 sm:w-64 bg-white border border-slate-200 rounded-md shadow-lg z-50">
+              <div v-if="isOpen(i)" @mouseenter="onMenuEnter(i)" @mouseleave="onMenuLeave(i)" class="absolute left-0 mt-2 w-48 sm:w-64 bg-white border border-slate-200 rounded-md shadow-lg z-[9999]">
                 <ul>
                   <li v-for="(opt, idx) in filteredMenus[i]" :key="idx" class="px-4 py-2 hover:bg-slate-100">
                     <a 

@@ -1,3 +1,32 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Custom overrides: ensure dropdowns/popovers are on top of panels */
+[role="menu"],
+.dropdown,
+.dropdown-menu,
+[data-dropdown],
+.menu,
+.popover,
+.popover-menu,
+.absolute,
+.fixed {
+	z-index: 9999 !important;
+}
+
+/* Generic small pill/button style used for P1..P5-like controls.
+	 Apply a prominent red background and white text. */
+.p-pill,
+.p-button,
+.button,
+.btn-p {
+	background-color: #dc2626 !important; /* red */
+	color: #ffffff !important;
+	border-color: #b91c1c !important;
+}
+
+/* If a dropdown is clipped by an overflow on a parent, allow it to be visible */
+body * {
+	overflow: visible !important;
+}
